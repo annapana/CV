@@ -127,13 +127,7 @@ nav a{flex:none}nav .scroll{flex:0 1 auto}
 
 <style>
 .sub{font-size:22px;margin-top:22px}
-.fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
-.fit div{background:var(--bg);padding:20px}
 .fit h3{font-size:19px;color:var(--co2)}
-.fit p{margin:8px 0 10px;color:var(--mute);font-size:15px}
-.fit a{font-size:14px;font-weight:600}
-@media(max-width:900px){.fit{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.fit{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>
 .proj{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding-block:36px;border-top:1px solid var(--line)}
@@ -145,6 +139,9 @@ nav a{flex:none}nav .scroll{flex:0 1 auto}
 .strip button{flex:0 0 auto;width:96px;height:68px;padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;background:var(--zone);cursor:pointer;scroll-snap-align:start}
 .strip button:hover,.strip button:focus-visible{border-color:var(--co2);outline:none}
 .strip img{width:100%;height:100%;object-fit:cover}
+.strip button,.lead{position:relative}
+.vb::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;filter:drop-shadow(0 0 4px #000a)}
+.lead.vb::after{border-left-width:34px;border-top-width:21px;border-bottom-width:21px}
 .meta{font-size:14px;color:var(--co2);font-weight:600;margin-bottom:6px}
 .proj h3{font-size:clamp(22px,2.4vw,28px)}
 .proj p{margin:10px 0}
@@ -155,21 +152,9 @@ nav a{flex:none}nav .scroll{flex:0 1 auto}
 @media(max-width:820px){.proj{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="projects"><div class="wrap">
-  <div id="fit">
   <h2>Sample projects</h2>
-  <h3 class="sub">What I bring to a machine shop</h3>
-  <p class="lede">My experience across machining, fixture and pallet design, reverse engineering, 3D machining, fabrication and automation.</p>
-  <div class="fit">
-    <div><h3>Custom pallet and fixture design</h3><p>Fixture plates and pallet setups for CNC machining, jigs for assembly and inspection, and fixture design and manufacturing at Lucassen Precision.</p><a href="#p-fixtures">Machining fixtures →</a></div>
-    <div><h3>3D machining and CNC programming</h3><p>3-axis CNC router programs (G-code) from Aspire and Fusion 360 for molds and templates, Heidenhain programming on machining centers, and SOLIDWORKS CAM certification.</p><a href="#p-molds">CNC mold machining →</a></div>
-    <div><h3>Reverse engineering</h3><p>Turning 3D scan data into editable SolidWorks models with Geomagic Design X, ready for machining or 3D printing.</p><a href="#p-reverse">Scan to CAD →</a></div>
-    <div><h3>Machine shop quality</h3><p>Dimensional and tolerance QC on machined parts, drawings with GD&amp;T, and work instructions for semiconductor-grade assemblies at MDC Precision.</p><a href="#p-mdc">MDC Precision →</a></div>
-    <div><h3>Fabrication and welded frames</h3><p>Advanced Weldments and Sheet Metal certified. Weldment frames for conveyors, winches and plant equipment, and sourcing of laser-cut and machined parts from Vietnam and Asia.</p><a href="#p-conveyor">Conveyors and equipment →</a></div>
-    <div><h3>Automation and production machines</h3><p>Full machine development: concept, DOE, design, wiring, FAT/SAT, IQ/OQ/PQ, Cpk studies, manuals and on-site bring-up.</p><a href="#p-lss">Automation system →</a></div>
-  </div>
-</div>
-  <h3 class="sub" style="margin-top:48px">Machining, fixture and automation projects</h3>
-  <p class="lede">Tap any picture to see it full size, and use the arrow keys or buttons to move through a project's photos.</p>
+  <p class="lede">Tap any photo or video to see it full size.</p>
+  <h3 class="sub" style="margin-top:28px">Machining, fixture and automation projects</h3>
   <div id="main"></div>
 </div></section>
 
@@ -226,14 +211,14 @@ dialog::backdrop{background:#000c}
 .lb{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
 .lb header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px}
 .lb figure{margin:0;display:flex;align-items:center;justify-content:center;padding:0 16px;min-height:0}
-.lb figure img{max-height:100%;max-width:100%;object-fit:contain}
+.lb figure img,.lb figure video{max-height:100%;max-width:100%;object-fit:contain}
 .lb footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px}
 .lb button{min-width:44px;min-height:44px;border-radius:8px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;font-size:16px;cursor:pointer;padding:0 14px}
 .lb p{margin:0;text-align:center;flex:1;font-size:15px}
 </style>
 <dialog id="lb"><div class="lb">
   <header><span id="lbt"></span><button id="lbx" aria-label="Close">Close</button></header>
-  <figure><img id="lbi" alt=""></figure>
+  <figure><img id="lbi" alt=""><video id="lbv" controls muted loop playsinline hidden></video></figure>
   <footer><button id="lbp" aria-label="Previous photo">← Prev</button><p id="lbc"></p><button id="lbn" aria-label="Next photo">Next →</button></footer>
 </div></dialog>
 
@@ -245,7 +230,7 @@ const P=[
 d:'A production cell that strips and cuts fine copper wire with lasers, built for a U.S. aerospace interconnect manufacturer. I worked on it from laser testing through delivery and qualification.',
 b:['Laser process DOE (CO2, DPSS and fiber lasers) and cleaning-process trials to set strip quality','Mechanical design of the stripping and automation blocks, wire feeding and the enclosure in SolidWorks','Factory and site acceptance (FAT/SAT), IQ/OQ/PQ qualification and Cpk capability studies','Operation, safety and start-up manuals, shipment and bring-up plan, operator training'],
 k:['SolidWorks','Automation','Laser processing','DOE','FAT/SAT','IQ/OQ/PQ','Cpk'],
-i:[['lss-machine','Finished machine with HMI'],['lss-cad-1','CAD: stripping module'],['lss-cad-2','CAD: swing concept for wire handling'],['lss-cad-3','CAD: robot loading concept'],['lss-block','New automation block installed'],['lss-block-2','Stripping block on the bench'],['lss-strip','Stripping station during assembly'],['lss-cell-1','Laser deck inside the enclosure'],['lss-cell-2','Process module'],['lss-elec','Cabling, air prep and laser source'],['lss-chiller','Chillers and utilities'],['lss-panel','Front panel'],['lss-laser','Laser cutting trials on small copper wire'],['lss-wire','Stripped wire sample'],['lss-seq','Laser sequence study']]},
+i:[['lss-machine','Finished machine with HMI'],['lss-swing','Video: wire-handling swing concept','v'],['lss-anim','Video: stripping module and robot loading','v'],['lss-sequence','Video: laser cutting sequence','v'],['lss-cad-1','CAD: stripping module'],['lss-cad-2','CAD: swing concept for wire handling'],['lss-cad-3','CAD: robot loading concept'],['lss-block','New automation block installed'],['lss-block-2','Stripping block on the bench'],['lss-strip','Stripping station during assembly'],['lss-cell-1','Laser deck inside the enclosure'],['lss-cell-2','Process module'],['lss-elec','Cabling, air prep and laser source'],['lss-chiller','Chillers and utilities'],['lss-panel','Front panel'],['lss-laser','Laser cutting trials on small copper wire'],['lss-wire','Stripped wire sample'],['lss-seq','Laser sequence study']]},
 {id:'fixtures',t:'Fixtures and pallet setups for CNC machining',m:'Arevo Labs · 2021 – 2023 · Product Engineering',
 d:'Holding fixtures and pallet setups for machining carbon-fiber bike frame parts, checked in CAM before cutting.',
 b:['Fixture plates and soft-jaw supports shaped to each part','Workpiece and fixture setups on the machine pallet for multi-side machining','CAM toolpath and collision checks before release to the shop'],
@@ -275,7 +260,7 @@ i:[]},
 d:'Material-handling equipment modeled as weldments, with motion studies to check layout and flow.',
 b:['Elevated belt conveyor system with crossing lines and support frames','Aggregate batching plant with feed conveyor','Cable winch with drum, level winder and slip ring, with modified and optimized parts'],
 k:['Weldments','Conveyors','Motion study','Structural frames'],
-i:[['conv-1','Conveyor crossing, motion study'],['conv-2','Overall conveyor layout'],['conv-belt','Belt conveyor'],['batch-1','Aggregate batching plant'],['batch-2','Plant layout with conveyor'],['winch-1','Winch with level winder'],['winch-2','Winch drum and frame']]},
+i:[['conv-1','Conveyor crossing, motion study'],['conveyor','Video: conveyor system motion study','v'],['conv-2','Overall conveyor layout'],['conv-belt','Belt conveyor'],['batch-1','Aggregate batching plant'],['batch-2','Plant layout with conveyor'],['winch-1','Winch with level winder'],['winch-2','Winch drum and frame']]},
 {id:'proto',t:'Bench automation prototypes and machine parts',m:'Freelance · 2025 – 2026',
 d:'Small automation prototypes with stepper-driven slides and 3D-printed tooling, plus machined part drawings for a paper-filter production machine.',
 b:['Linear-slide and gear mechanisms built and tested on the bench','Machined plate drawings with hole tables for the shop'],
@@ -288,7 +273,7 @@ k:['Sheet metal','Laser cutting','Sourcing','QC'],
 i:[['ss-parts-1','Batch of laser-cut parts'],['ss-parts-2','Finished SS316 part']]}
 ];
 const O=[
-{t:'Bionic Runner bike R&D',m:'RUN4 · 2017 – 2018',d:'Drive and linkage studies, prototype testing and strength checks for a running-motion bike.',i:[['run4-1','Prototype'],['run4-2','Folding version'],['run4-3','Pedal path study'],['run4-4','Drive ratio study']]},
+{t:'Bionic Runner bike R&D',m:'RUN4 · 2017 – 2018',d:'Drive and linkage studies, prototype testing and strength checks for a running-motion bike.',i:[['run4-1','Prototype'],['run4-test','Video: prototype test ride','v'],['run4-swing','Video: swing-arm prototype','v'],['run4-compare','Video: prototype motion vs. running','v'],['run4-2','Folding version'],['run4-3','Pedal path study'],['run4-4','Drive ratio study']]},
 {t:'Four-wheel e-bike concept',m:'Freelance · 2023',d:'Chassis, steering and independent rear-axle concepts, sketched and then modeled.',i:[['bike4-1','Chassis and seat sketch'],['bike4-2','Chassis sketch'],['bike4-3','Steering mechanism'],['bike4-4','Frame notes']]},
 {t:'Furniture design and rendering',m:'Freelance',d:'Tables, seating and shelving modeled for production, rendered in KeyShot.',i:[['furn-2','Dining table'],['furn-1','Coffee tables'],['furn-3','Sofa'],['furn-4','Table'],['furn-5','Outdoor set'],['shelf','Folding shelf linkage'],['stool','Stool concept'],['chair','Chair render']]},
 {t:'3D-printed consumer products',m:'Freelance · 2020',d:'Product shapes designed for FDM printing and finished as display pieces.',i:[['print-1','Product family'],['print-2','Printed set'],['print-3','Print on the bed']]},
@@ -298,15 +283,17 @@ const O=[
 G.certs={t:'Certifications',i:[["cert-cswe", "CSWE \u00b7 Mechanical Design Expert, Feb 2019"], ["cert-cswp", "CSWP \u00b7 Mechanical Design Professional, Dec 2015"], ["cert-cswa", "CSWA \u00b7 Mechanical Design Associate, Dec 2014"], ["cert-weld", "CSWPA \u00b7 Advanced Weldments, Apr 2018"], ["cert-sheet", "CSWPA \u00b7 Advanced Sheet Metal, Apr 2018"], ["cert-surf", "CSWPA \u00b7 Advanced Surfacing, Apr 2018"], ["cert-draw", "CSWPA \u00b7 Advanced Drawing Tools, Apr 2016"], ["cert-mold", "CSWPA \u00b7 Advanced Mold Making, Aug 2019"], ["cert-mbd", "CSWP \u00b7 Model Based Definition, Feb 2020"], ["cert-cam", "CSWS \u00b7 SOLIDWORKS CAM 2019/2020, Feb 2019"], ["cert-md19", "CSWS \u00b7 Mechanical Design 2019, Apr 2019"], ["cert-md20", "CSWS \u00b7 Mechanical Design 2020, Feb 2020"], ["cert-smbd", "CSWS \u00b7 Model Based Definition 2019/2020, Jan 2020"], ["cert-vis19", "CSWS \u00b7 Visualize 2018/2019, Feb 2019"], ["cert-vis20", "CSWS \u00b7 Visualize 2020/2021, Jan 2020"], ["cert-tso", "CSWS \u00b7 Technical Support Onboarding, Feb 2019"], ["cert-am", "CSWA \u00b7 Additive Manufacturing, Jan 2019"], ["cert-hcmc", "2nd prize \u00b7 HCMC Professional Skills Contest, 2016"]]};
 const all={...G};
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const strip=(g,i)=>`<div class="strip">${i.map((x,n)=>`<button data-g="${g}" data-i="${n}" aria-label="${esc(x[1])}"><img src="img/${x[0]}.jpg" alt="" loading="lazy"></button>`).join('')}</div>`;
+const th=x=>x[2]?`vid/${x[0]}.jpg`:`img/${x[0]}.jpg`;
+const strip=(g,i)=>`<div class="strip">${i.map((x,n)=>`<button class="${x[2]?'vb':''}" data-g="${g}" data-i="${n}" aria-label="${esc(x[1])}"><img src="${th(x)}" alt="" loading="lazy"></button>`).join('')}</div>`;
 document.getElementById('main').innerHTML=P.map(p=>{all[p.id]={t:p.t,i:p.i};return `<article class="proj${p.i.length?'':' noimg'}" id="p-${p.id}">${p.i.length?`<div><button class="lead" data-g="${p.id}" data-i="0"><img src="img/${p.i[0][0]}.jpg" alt="${esc(p.i[0][1])}" loading="lazy"></button>${p.i.length>1?strip(p.id,p.i):''}</div>`:''}<div><div class="meta">${esc(p.m)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tags">${p.k.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></article>`}).join('');
 document.getElementById('others').innerHTML=O.map((p,j)=>{const g='o'+j;all[g]={t:p.t,i:p.i};return `<article class="card"><button class="lead" data-g="${g}" data-i="0"><img src="img/${p.i[0][0]}.jpg" alt="${esc(p.i[0][1])}" loading="lazy"></button>${p.i.length>1?strip(g,p.i):''}<div class="body"><div class="meta">${esc(p.m)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.u?`<a href="${p.u}">${esc(p.ul)} →</a>`:''}</div></article>`}).join('');
-const lb=document.getElementById('lb'),im=document.getElementById('lbi'),cap=document.getElementById('lbc'),tt=document.getElementById('lbt');
+const lb=document.getElementById('lb'),vd=document.getElementById('lbv'),im=document.getElementById('lbi'),cap=document.getElementById('lbc'),tt=document.getElementById('lbt');
 let cg=null,ci=0;
-const show=()=>{const x=all[cg].i[ci];im.src=`img/${x[0]}.jpg`;im.alt=x[1];cap.textContent=`${x[1]}  ·  ${ci+1} / ${all[cg].i.length}`;tt.textContent=all[cg].t};
+const show=()=>{const x=all[cg].i[ci];if(x[2]){im.hidden=true;vd.hidden=false;vd.src=`vid/${x[0]}.mp4`;vd.poster=`vid/${x[0]}.jpg`;vd.play().catch(()=>{})}else{vd.pause();vd.hidden=true;vd.removeAttribute('src');im.hidden=false;im.src=`img/${x[0]}.jpg`;im.alt=x[1]}cap.textContent=`${x[1]}  ·  ${ci+1} / ${all[cg].i.length}`;tt.textContent=all[cg].t};
 const step=d=>{const n=all[cg].i.length;ci=(ci+d+n)%n;show()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;cg=b.dataset.g;ci=+b.dataset.i;show();if(!lb.open)lb.showModal()});
 document.getElementById('lbx').onclick=()=>lb.close();
+lb.addEventListener('close',()=>vd.pause());
 document.getElementById('lbp').onclick=()=>step(-1);
 document.getElementById('lbn').onclick=()=>step(1);
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
