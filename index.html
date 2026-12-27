@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Son Nguyen portfolio</title>
-<meta name="claude:search" content="Engineering portfolio website of a mechanical design and CNC engineer, prepared for an interview with a machine shop. It opens with an overview and a capability match, then lists projects with photo galleries you can tap through: machining fixtures, CNC router 3D machining, reverse engineering, automation machines and conveyors. Clean blue-and-white datasheet look, like a personal engineering resume site.">
+<meta name="claude:search" content="Engineering portfolio website of a mechanical design and CNC engineer, for machine shops and manufacturers. It opens with an overview and a capability match, then lists projects with photo galleries you can tap through: machining fixtures, CNC router 3D machining, reverse engineering, automation machines and conveyors. Clean blue-and-white datasheet look, like a personal engineering resume site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -63,9 +63,9 @@ nav a{flex:none}nav .scroll{flex:0 1 auto}
 </style>
 <header class="hero band" id="overview"><div class="wrap">
   <div>
-    <div class="who"><img src="img/son.jpg" alt="Son Nguyen"><div><p>Nguyen Hoang Son · Ho Chi Minh City, Vietnam</p><p>Prepared for KC Sol-Tech USA, Auburn, Alabama</p></div></div>
+    <div class="who"><img src="img/son.jpg" alt="Son Nguyen"><div><p>Nguyen Hoang Son · Ho Chi Minh City, Vietnam</p><p>Open to relocating to the United States</p></div></div>
     <h1>Mechanical design and CNC engineer for fixtures, 3D machining and automation</h1>
-    <p class="lede">I design machine parts, fixtures and production equipment in SolidWorks, program CNC routers and machining centers, and take machines from concept to on-site bring-up. I have worked with U.S. teams since 2021, including on-site work in the United States. I'm looking for a full-time role in the U.S. through EB-3 sponsorship.</p>
+    <p class="lede">I design machine parts, fixtures and production equipment in SolidWorks, program CNC routers and machining centers, and take machines from concept to on-site bring-up. I have worked with U.S. teams since 2021, including on-site work in the United States. I'm looking for a full-time role in the U.S. with a sponsored work and immigrant visa.</p>
     <div class="figs">
       <div><b>9+ yrs</b><span>design, CNC and manufacturing</span></div>
       <div><b>CSWE</b><span>and 16 more SOLIDWORKS certifications</span></div>
@@ -76,7 +76,7 @@ nav a{flex:none}nav .scroll{flex:0 1 auto}
   </div>
   <div class="mosaic">
     <button data-g="hero" data-i="0"><img src="img/lss-machine.jpg" alt=""><small>Laser wire-stripping automation system, shipped 2025</small></button>
-    <button data-g="hero" data-i="1"><img src="img/fx-1.jpg" alt=""><small>Fixture setup for 5-axis machining</small></button>
+    <button data-g="hero" data-i="1"><img src="img/fx-1.jpg" alt=""><small>Machining fixture setup</small></button>
     <button data-g="hero" data-i="2"><img src="img/mold-texture.jpg" alt=""><small>3D-machined mold texture</small></button>
   </div>
 </div></header>
@@ -140,7 +140,7 @@ nav a{flex:none}nav .scroll{flex:0 1 auto}
 .proj:first-of-type{border-top:0}
 .lead{padding:0;border:0;background:var(--zone);cursor:zoom-in;border-radius:6px;overflow:hidden;width:100%;aspect-ratio:16/10}
 .lead img{width:100%;height:100%;object-fit:cover}
-.fitc{background:#fff;aspect-ratio:16/7}.fitc img{object-fit:contain;padding:6%}
+.noimg{grid-template-columns:minmax(0,1fr)}.noimg>div{max-width:760px}
 .strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:8px;padding-bottom:4px}
 .strip button{flex:0 0 auto;width:96px;height:68px;padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;background:var(--zone);cursor:pointer;scroll-snap-align:start}
 .strip button:hover,.strip button:focus-visible{border-color:var(--co2);outline:none}
@@ -157,10 +157,10 @@ nav a{flex:none}nav .scroll{flex:0 1 auto}
 <section class="band" id="projects"><div class="wrap">
   <div id="fit">
   <h2>Sample projects</h2>
-  <h3 class="sub">How my work matches KC Sol-Tech</h3>
-  <p class="lede">KC Sol-Tech does machining, fabrication, custom pallet design, reverse engineering and 3D machining for automotive suppliers. This is where my experience lines up with that work.</p>
+  <h3 class="sub">What I bring to a machine shop</h3>
+  <p class="lede">My experience across machining, fixture and pallet design, reverse engineering, 3D machining, fabrication and automation.</p>
   <div class="fit">
-    <div><h3>Custom pallet and fixture design</h3><p>Fixture plates and pallet setups for 5-axis machining, jigs for assembly and inspection, and fixtures for CNC machining at Lucassen Precision.</p><a href="#p-fixtures">Machining fixtures →</a></div>
+    <div><h3>Custom pallet and fixture design</h3><p>Fixture plates and pallet setups for CNC machining, jigs for assembly and inspection, and fixture design and manufacturing at Lucassen Precision.</p><a href="#p-fixtures">Machining fixtures →</a></div>
     <div><h3>3D machining and CNC programming</h3><p>3-axis CNC router programs (G-code) from Aspire and Fusion 360 for molds and templates, Heidenhain programming on machining centers, and SOLIDWORKS CAM certification.</p><a href="#p-molds">CNC mold machining →</a></div>
     <div><h3>Reverse engineering</h3><p>Turning 3D scan data into editable SolidWorks models with Geomagic Design X, ready for machining or 3D printing.</p><a href="#p-reverse">Scan to CAD →</a></div>
     <div><h3>Machine shop quality</h3><p>Dimensional and tolerance QC on machined parts, drawings with GD&amp;T, and work instructions for semiconductor-grade assemblies at MDC Precision.</p><a href="#p-mdc">MDC Precision →</a></div>
@@ -168,7 +168,7 @@ nav a{flex:none}nav .scroll{flex:0 1 auto}
     <div><h3>Automation and production machines</h3><p>Full machine development: concept, DOE, design, wiring, FAT/SAT, IQ/OQ/PQ, Cpk studies, manuals and on-site bring-up.</p><a href="#p-lss">Automation system →</a></div>
   </div>
 </div>
-  <h3 class="sub" style="margin-top:48px">Projects related to KC Sol-Tech's work</h3>
+  <h3 class="sub" style="margin-top:48px">Machining, fixture and automation projects</h3>
   <p class="lede">Tap any picture to see it full size, and use the arrow keys or buttons to move through a project's photos.</p>
   <div id="main"></div>
 </div></section>
@@ -216,8 +216,8 @@ nav a{flex:none}nav .scroll{flex:0 1 auto}
 #contact a{color:#fff}
 </style>
 <footer class="band" id="contact"><div class="wrap">
-  <div><h2>Let's talk</h2><p>Thank you for considering me. I'd welcome the chance to support KC Sol-Tech's machining, fixture and fabrication work in Auburn, and I'm available for a video interview at a time that suits you.</p></div>
-  <dl><dt>Email</dt><dd><a href="mailto:wedpolice95@gmail.com">wedpolice95@gmail.com</a></dd><dt>Phone</dt><dd>+84 969 575 386 (WhatsApp)</dd><dt>Upwork</dt><dd><a href="https://www.upwork.com/freelancers/~010e6a613e7b71c34f">Profile and client reviews</a></dd></dl>
+  <div><h2>Let's talk</h2><p>Thank you for considering me. I'd welcome the chance to support your machining, fixture and fabrication work, and I'm available for a video interview at a time that suits you.</p></div>
+  <dl><dt>Email</dt><dd><a href="mailto:wedpolice95@gmail.com">wedpolice95@gmail.com</a></dd><dt>Phone</dt><dd>+84 969 575 386 (WhatsApp)</dd><dt>Upwork</dt><dd><a href="https://www.upwork.com/freelancers/~010e6a613e7b71c34f">Profile and client reviews</a></dd><dt>YouTube</dt><dd><a href="https://www.youtube.com/playlist?list=PLvuXOmMRNHH8BVP6CHWTJGZpEbxbeuVqR">Mechanism video series</a></dd></dl>
 </div></footer>
 
 <style>
@@ -239,18 +239,18 @@ dialog::backdrop{background:#000c}
 
 <script>
 {
-const G={hero:{t:'Highlights',i:[['lss-machine','Laser wire-stripping automation system, ready to ship (Apillis, 2025)'],['fx-1','Fixture and pallet setup for 5-axis machining of a carbon-fiber bike part'],['mold-texture','Chiseled stone texture machined on a 3-axis CNC router for a concrete mold']]}};
+const G={hero:{t:'Highlights',i:[['lss-machine','Laser wire-stripping automation system, ready to ship (Apillis, 2025)'],['fx-1','Fixture and pallet setup for CNC machining of a carbon-fiber bike part'],['mold-texture','Chiseled stone texture machined on a 3-axis CNC router for a concrete mold']]}};
 const P=[
 {id:'lss',t:'Laser wire-stripping automation system',m:'Apillis · 2024 – 2025 · Mechanical Engineer',
 d:'A production cell that strips and cuts fine copper wire with lasers, built for a U.S. aerospace interconnect manufacturer. I worked on it from laser testing through delivery and qualification.',
 b:['Laser process DOE (CO2, DPSS and fiber lasers) and cleaning-process trials to set strip quality','Mechanical design of the stripping and automation blocks, wire feeding and the enclosure in SolidWorks','Factory and site acceptance (FAT/SAT), IQ/OQ/PQ qualification and Cpk capability studies','Operation, safety and start-up manuals, shipment and bring-up plan, operator training'],
 k:['SolidWorks','Automation','Laser processing','DOE','FAT/SAT','IQ/OQ/PQ','Cpk'],
 i:[['lss-machine','Finished machine with HMI'],['lss-cad-1','CAD: stripping module'],['lss-cad-2','CAD: swing concept for wire handling'],['lss-cad-3','CAD: robot loading concept'],['lss-block','New automation block installed'],['lss-block-2','Stripping block on the bench'],['lss-strip','Stripping station during assembly'],['lss-cell-1','Laser deck inside the enclosure'],['lss-cell-2','Process module'],['lss-elec','Cabling, air prep and laser source'],['lss-chiller','Chillers and utilities'],['lss-panel','Front panel'],['lss-laser','Laser cutting trials on small copper wire'],['lss-wire','Stripped wire sample'],['lss-seq','Laser sequence study']]},
-{id:'fixtures',t:'Fixtures and pallet setups for 5-axis machining',m:'Arevo Labs · 2021 – 2023 · Product Engineering',
-d:'Holding fixtures and pallet setups for machining carbon-fiber bike frame parts on a 5-axis trunnion, checked in CAM before cutting.',
-b:['Fixture plates and soft-jaw supports shaped to each part','Workpiece and fixture setups on the trunnion pallet for multi-side machining','CAM toolpath and collision checks before release to the shop'],
-k:['Fixture design','Custom pallets','5-axis setup','CAM verification','Carbon fiber'],
-i:[['fx-1','Swing-arm fixture on a trunnion pallet'],['fx-2','Fixture setup, second operation'],['fx-3','Dropout fixtures, left and right'],['fx-overview','Machining program with tool list']]},
+{id:'fixtures',t:'Fixtures and pallet setups for CNC machining',m:'Arevo Labs · 2021 – 2023 · Product Engineering',
+d:'Holding fixtures and pallet setups for machining carbon-fiber bike frame parts, checked in CAM before cutting.',
+b:['Fixture plates and soft-jaw supports shaped to each part','Workpiece and fixture setups on the machine pallet for multi-side machining','CAM toolpath and collision checks before release to the shop'],
+k:['Fixture design','Custom pallets','CNC programming','CAM verification','Carbon fiber'],
+i:[['fx-1','Swing-arm fixture on the machine pallet'],['fx-2','Fixture setup, second operation'],['fx-3','Dropout fixtures, left and right'],['fx-overview','Machining program with tool list']]},
 {id:'molds',t:'3D machining of molds on a CNC router',m:'Upwork client, U.S. · 2026 · CNC programmer',
 d:'CAD models and CNC programs for more than 15 mold and template jobs for a U.S. precast-concrete maker: fire pits, sinks, tubs, fireplace mantels, wall panels and furniture.',
 b:['3D models built from client sketches and spec sheets','3-axis G-code from Aspire and Fusion 360 for foam, MDF and melamine stock','3D finishing toolpaths for textured surfaces, such as the chiseled stone panel','Setup sheets and plan drawings so the shop can run each job'],
@@ -266,11 +266,11 @@ d:'Turning scan meshes into clean, editable CAD so parts can be machined, printe
 b:['Mesh clean-up and alignment in Geomagic Design X','Rebuilt solid models with design intent in SolidWorks','Organic scanned shapes prepared for 3D printing'],
 k:['Geomagic Design X','SolidWorks','3D scanning'],
 i:[['re-part','Scanned part rebuilt in CAD'],['re-scan-1','Scanned statue prepared for printing'],['re-scan-2','Scanned statue, back view']]},
-{id:'mdc',c:1,t:'Semiconductor equipment assemblies',m:'MDC Precision · 2023 – 2024, 2026 – present · Manufacturing Engineer',
+{id:'mdc',t:'Semiconductor equipment assemblies',m:'MDC Precision · 2023 – 2024, 2026 – present · Manufacturing Engineer',
 d:'Manufacturing engineering for vacuum and gas-line assemblies built to Lam Research and Applied Materials requirements.',
 b:['Led NPI assembly of vacuum and gas-line systems','Wrote production work instructions and checked drawings for the shop','Built an in-house tool that stamps engineering-release data onto drawing PDFs'],
 k:['NPI','Work instructions','Semiconductor','Drawing control'],
-i:[['stamp','Engineering-release stamp from the in-house PDF tool']]},
+i:[]},
 {id:'conveyor',t:'Conveyors, batching plant and winch',m:'Freelance',
 d:'Material-handling equipment modeled as weldments, with motion studies to check layout and flow.',
 b:['Elevated belt conveyor system with crossing lines and support frames','Aggregate batching plant with feed conveyor','Cable winch with drum, level winder and slip ring, with modified and optimized parts'],
@@ -292,15 +292,15 @@ const O=[
 {t:'Four-wheel e-bike concept',m:'Freelance · 2023',d:'Chassis, steering and independent rear-axle concepts, sketched and then modeled.',i:[['bike4-1','Chassis and seat sketch'],['bike4-2','Chassis sketch'],['bike4-3','Steering mechanism'],['bike4-4','Frame notes']]},
 {t:'Furniture design and rendering',m:'Freelance',d:'Tables, seating and shelving modeled for production, rendered in KeyShot.',i:[['furn-2','Dining table'],['furn-1','Coffee tables'],['furn-3','Sofa'],['furn-4','Table'],['furn-5','Outdoor set'],['shelf','Folding shelf linkage'],['stool','Stool concept'],['chair','Chair render']]},
 {t:'3D-printed consumer products',m:'Freelance · 2020',d:'Product shapes designed for FDM printing and finished as display pieces.',i:[['print-1','Product family'],['print-2','Printed set'],['print-3','Print on the bed']]},
-{t:'Mechanism studies',m:'SolidWorks',d:'Motion studies of classic mechanisms, used for training and client demos.',i:[['geneva','Geneva drive']]},
+{t:'Mechanism studies and video series',m:'SolidWorks · YouTube',d:'Motion studies of classic mechanisms. I publish them as a 34-video series, "1 million mechanisms", on my YouTube channel.',u:'https://www.youtube.com/playlist?list=PLvuXOmMRNHH8BVP6CHWTJGZpEbxbeuVqR',ul:'Watch the playlist on YouTube',i:[['geneva','Geneva drive']]},
 {t:'Electronics enclosure',m:'Freelance · 2026',d:'Sensor modules and enclosures for a clock product, with a design review package for the builder.',i:[['ir','IR module render']]}
 ];
 G.certs={t:'Certifications',i:[["cert-cswe", "CSWE \u00b7 Mechanical Design Expert, Feb 2019"], ["cert-cswp", "CSWP \u00b7 Mechanical Design Professional, Dec 2015"], ["cert-cswa", "CSWA \u00b7 Mechanical Design Associate, Dec 2014"], ["cert-weld", "CSWPA \u00b7 Advanced Weldments, Apr 2018"], ["cert-sheet", "CSWPA \u00b7 Advanced Sheet Metal, Apr 2018"], ["cert-surf", "CSWPA \u00b7 Advanced Surfacing, Apr 2018"], ["cert-draw", "CSWPA \u00b7 Advanced Drawing Tools, Apr 2016"], ["cert-mold", "CSWPA \u00b7 Advanced Mold Making, Aug 2019"], ["cert-mbd", "CSWP \u00b7 Model Based Definition, Feb 2020"], ["cert-cam", "CSWS \u00b7 SOLIDWORKS CAM 2019/2020, Feb 2019"], ["cert-md19", "CSWS \u00b7 Mechanical Design 2019, Apr 2019"], ["cert-md20", "CSWS \u00b7 Mechanical Design 2020, Feb 2020"], ["cert-smbd", "CSWS \u00b7 Model Based Definition 2019/2020, Jan 2020"], ["cert-vis19", "CSWS \u00b7 Visualize 2018/2019, Feb 2019"], ["cert-vis20", "CSWS \u00b7 Visualize 2020/2021, Jan 2020"], ["cert-tso", "CSWS \u00b7 Technical Support Onboarding, Feb 2019"], ["cert-am", "CSWA \u00b7 Additive Manufacturing, Jan 2019"], ["cert-hcmc", "2nd prize \u00b7 HCMC Professional Skills Contest, 2016"]]};
 const all={...G};
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const strip=(g,i)=>`<div class="strip">${i.map((x,n)=>`<button data-g="${g}" data-i="${n}" aria-label="${esc(x[1])}"><img src="img/${x[0]}.jpg" alt="" loading="lazy"></button>`).join('')}</div>`;
-document.getElementById('main').innerHTML=P.map(p=>{all[p.id]={t:p.t,i:p.i};return `<article class="proj" id="p-${p.id}"><div><button class="lead${p.c?' fitc':''}" data-g="${p.id}" data-i="0"><img src="img/${p.i[0][0]}.jpg" alt="${esc(p.i[0][1])}" loading="lazy"></button>${p.i.length>1?strip(p.id,p.i):''}</div><div><div class="meta">${esc(p.m)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tags">${p.k.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></article>`}).join('');
-document.getElementById('others').innerHTML=O.map((p,j)=>{const g='o'+j;all[g]={t:p.t,i:p.i};return `<article class="card"><button class="lead" data-g="${g}" data-i="0"><img src="img/${p.i[0][0]}.jpg" alt="${esc(p.i[0][1])}" loading="lazy"></button>${p.i.length>1?strip(g,p.i):''}<div class="body"><div class="meta">${esc(p.m)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></div></article>`}).join('');
+document.getElementById('main').innerHTML=P.map(p=>{all[p.id]={t:p.t,i:p.i};return `<article class="proj${p.i.length?'':' noimg'}" id="p-${p.id}">${p.i.length?`<div><button class="lead" data-g="${p.id}" data-i="0"><img src="img/${p.i[0][0]}.jpg" alt="${esc(p.i[0][1])}" loading="lazy"></button>${p.i.length>1?strip(p.id,p.i):''}</div>`:''}<div><div class="meta">${esc(p.m)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tags">${p.k.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></article>`}).join('');
+document.getElementById('others').innerHTML=O.map((p,j)=>{const g='o'+j;all[g]={t:p.t,i:p.i};return `<article class="card"><button class="lead" data-g="${g}" data-i="0"><img src="img/${p.i[0][0]}.jpg" alt="${esc(p.i[0][1])}" loading="lazy"></button>${p.i.length>1?strip(g,p.i):''}<div class="body"><div class="meta">${esc(p.m)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.u?`<a href="${p.u}">${esc(p.ul)} →</a>`:''}</div></article>`}).join('');
 const lb=document.getElementById('lb'),im=document.getElementById('lbi'),cap=document.getElementById('lbc'),tt=document.getElementById('lbt');
 let cg=null,ci=0;
 const show=()=>{const x=all[cg].i[ci];im.src=`img/${x[0]}.jpg`;im.alt=x[1];cap.textContent=`${x[1]}  ·  ${ci+1} / ${all[cg].i.length}`;tt.textContent=all[cg].t};
