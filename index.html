@@ -261,16 +261,31 @@ d:'Material-handling equipment modeled as weldments, with motion studies to chec
 b:['Elevated belt conveyor system with crossing lines and support frames','Aggregate batching plant with feed conveyor','Cable winch with drum, level winder and slip ring, with modified and optimized parts'],
 k:['Weldments','Conveyors','Motion study','Structural frames'],
 i:[['conv-1','Conveyor crossing, motion study'],['conveyor','Video: conveyor system motion study','v'],['conv-2','Overall conveyor layout'],['conv-belt','Belt conveyor'],['batch-1','Aggregate batching plant'],['batch-2','Plant layout with conveyor'],['winch-1','Winch with level winder'],['winch-2','Winch drum and frame']]},
-{id:'proto',t:'Bench automation prototypes and machine parts',m:'Freelance · 2025 – 2026',
-d:'Small automation prototypes with stepper-driven slides and 3D-printed tooling, plus machined part drawings for a paper-filter production machine.',
-b:['Linear-slide and gear mechanisms built and tested on the bench','Machined plate drawings with hole tables for the shop'],
-k:['Stepper motion','3D printing','Control panels','Part drawings'],
-i:[['fold-1','Stepper-driven slide prototype'],['fold-2','Prototype with printed tooling'],['fold-3','Printed gear mechanism'],['cabinet','Control cabinet'],['lid-drawing','Machined plate drawing']]},
+{id:'cupform',t:'Paper filter cup forming machine',m:'Freelance · 2026',
+d:'A pneumatic machine that presses flat filter paper into pleated cups and bonds a paper ring to the rim.',
+b:['Aluminum frame with guided press plates and two pneumatic cylinders','Forming tooling for the pleated cup shape','Machined plate drawings for the shop'],
+k:['Pneumatics','Machine design','Tooling','Aluminum frame'],
+i:[['cup-machine','Forming machine'],['cup-5','Finished cups with paper rings'],['cup-4','Cup with ring, top view'],['cup-3','Formed cup, outside'],['cup-1','Early formed cups'],['cup-2','Early cups, top view'],['lid-drawing','Machined plate drawing']]},
+{id:'pods',t:'Coffee pod production line',m:'Freelance',
+d:'A bench production line for coffee pods: dosing and grinding, pneumatic tamping and heat sealing of the filter paper.',
+b:['Pneumatic press and heat-sealing station on a stainless bench','Control box with emergency stop and 3D-printed tooling'],
+k:['Pneumatics','Heat sealing','Production line','Food equipment'],
+i:[['pod-line','Production line in use'],['pod-pads','Finished coffee pods']]},
+{id:'feeder',t:'Paper feeder for a matchbox folding machine',m:'Upwork · 2026 · rated 5.0',
+d:'A friction feeder that picks one card at a time from a stack, part of a bench-top matchbox sleeve folding machine.',
+b:['Stepper-driven rubber rollers with spring pressure','3D-printed frame on aluminum extrusion'],
+k:['Stepper motion','Arduino','Paper handling','3D printing'],
+i:[['feeder','Video: feeding cards one at a time','v']]},
+{id:'proto',t:'Bench automation prototypes',m:'Freelance · 2025 – 2026',
+d:'Small automation prototypes with stepper-driven slides and 3D-printed tooling, built and tested on the bench.',
+b:['Linear-slide and gear mechanisms','Printed tooling and fixtures'],
+k:['Stepper motion','3D printing','Prototyping'],
+i:[['fold-1','Stepper-driven slide prototype'],['fold-2','Prototype with printed tooling'],['fold-3','Printed gear mechanism'],['cabinet','Control cabinet']]},
 {id:'clock',t:'Kinetic wall clock: mechanics and electronics',m:'Freelance · 2026',
 d:'A large wall clock that moves stainless parts with a ring of electromagnet coils, a stepper motor and an air pump. I designed the mechanics, the control boards and the wiring.',
 b:['Ring of 24 electromagnet coils and a stepper motor behind a stainless dial','ESP32-S3 control boards with motor drivers, audio and SD card, built on custom carrier plates','Laser-cut stainless parts and 3D-printed holders and housing'],
 k:['ESP32','Electromagnets','Stepper motion','Wiring','Laser-cut parts','3D printing'],
-i:[['clock-back','Back of the clock with control board, pump and air lines'],['clock-coils','Coil ring and stepper behind the dial'],['clock-boards','Electronics installed in the housing'],['clock-board','Driver and controller boards'],['clock-gear','Laser-cut stainless parts and printed holder'],['clock-pieces','Stainless pieces ready for assembly']]},
+i:[['clock-front','Finished clock'],['clock-front-2','Finished clock, side view'],['clock-wired','Back of the clock, fully wired'],['clock-rear','Rear cover'],['clock-back','Control board, pump and air lines during assembly'],['clock-coils','Coil ring and stepper behind the dial'],['clock-boards','Electronics installed in the housing'],['clock-board','Driver and controller boards'],['clock-gear','Laser-cut stainless parts and printed holder'],['clock-pieces','Stainless pieces ready for assembly']]},
 {id:'sheet',t:'Laser-cut and cast metal parts, sourced in Vietnam',m:'Freelance · 2026',
 d:'Sourcing and quality checks for laser-cut SS316 and cast metal parts for product clients.',
 b:['Drawings and laser templates prepared for suppliers','Quotes, purchase orders and first-article checks'],
@@ -290,7 +305,7 @@ const all={...G};
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const th=x=>x[2]?`vid/${x[0]}.jpg`:`img/${x[0]}.jpg`;
 const strip=(g,i)=>`<div class="strip">${i.map((x,n)=>`<button class="${x[2]?'vb':''}" data-g="${g}" data-i="${n}" aria-label="${esc(x[1])}"><img src="${th(x)}" alt="" loading="lazy"></button>`).join('')}</div>`;
-document.getElementById('main').innerHTML=P.map(p=>{all[p.id]={t:p.t,i:p.i};return `<article class="proj${p.i.length?'':' noimg'}" id="p-${p.id}">${p.i.length?`<div><button class="lead" data-g="${p.id}" data-i="0"><img src="img/${p.i[0][0]}.jpg" alt="${esc(p.i[0][1])}" loading="lazy"></button>${p.i.length>1?strip(p.id,p.i):''}</div>`:''}<div><div class="meta">${esc(p.m)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tags">${p.k.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></article>`}).join('');
+document.getElementById('main').innerHTML=P.map(p=>{all[p.id]={t:p.t,i:p.i};return `<article class="proj${p.i.length?'':' noimg'}" id="p-${p.id}">${p.i.length?`<div><button class="lead${p.i[0][2]?' vb':''}" data-g="${p.id}" data-i="0"><img src="${th(p.i[0])}" alt="${esc(p.i[0][1])}" loading="lazy"></button>${p.i.length>1?strip(p.id,p.i):''}</div>`:''}<div><div class="meta">${esc(p.m)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tags">${p.k.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></article>`}).join('');
 document.getElementById('others').innerHTML=O.map((p,j)=>{const g='o'+j;all[g]={t:p.t,i:p.i};return `<article class="card"><button class="lead" data-g="${g}" data-i="0"><img src="img/${p.i[0][0]}.jpg" alt="${esc(p.i[0][1])}" loading="lazy"></button>${p.i.length>1?strip(g,p.i):''}<div class="body"><div class="meta">${esc(p.m)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.u?`<a href="${p.u}">${esc(p.ul)} →</a>`:''}</div></article>`}).join('');
 const lb=document.getElementById('lb'),vd=document.getElementById('lbv'),im=document.getElementById('lbi'),cap=document.getElementById('lbc'),tt=document.getElementById('lbt');
 let cg=null,ci=0;
